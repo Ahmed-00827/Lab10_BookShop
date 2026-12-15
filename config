@@ -1,0 +1,13 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	name = Ahmed-00827
+	email = ah.t.alsharif90@gmail.com
+[remote "origin"]
+	url = https://github.com/Ahmed-00827/Lab10_BookShop.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

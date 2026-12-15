@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Lab10_BookShop.Page2"
+    Title="My Cart">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="My Shopping Cart"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+            <ListView
+                x:Name="myListView"
+                HasUnevenRows="True"
+                SelectionMode="Single"
+                ItemSelected="myListView_ItemSelected">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout
+                                Padding="10"
+                                Spacing="6"
+                                HorizontalOptions="Center">
+
+                                <Image
+                                    Source="{Binding ImageUrl}"
+                                    HeightRequest="100"
+                                    WidthRequest="100"
+                                    Aspect="AspectFit"/>
+
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontAttributes="Bold"
+                                    FontSize="17"
+                                    HorizontalOptions="Center"/>
+
+                                <Label
+                                    Text="{Binding Price, StringFormat='{0} SR'}"
+                                    HorizontalOptions="Center"/>
+
+                                <Label
+                                    Text="{Binding quant, StringFormat='Quantity: {0}'}"
+                                    HorizontalOptions="Center"/>
+
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button
+                Text="Categories"
+                Clicked="Categories_Clicked"
+                BackgroundColor="#455A64"
+                TextColor="White"/>
+
+            <Button
+                Text="Buy"
+                Clicked="Button_Clicked"
+                BackgroundColor="#2E7D32"
+                TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

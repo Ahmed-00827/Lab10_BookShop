@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Lab10_BookShop.Page1"
+    Title="Book Shop">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="16"
+          RowSpacing="14">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="BOOK SHOP"
+                   FontSize="13"
+                   FontAttributes="Bold"/>
+
+            <Label Text="Discover your next book"
+                   FontSize="25"
+                   FontAttributes="Bold"/>
+
+            <Label Text="Choose a category and explore our collection."
+                   FontSize="13"/>
+        </VerticalStackLayout>
+
+        <!-- Categories -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Categories"
+                   FontSize="18"
+                   FontAttributes="Bold"/>
+
+            <CollectionView
+                x:Name="colView"
+                SelectionMode="Single"
+                SelectionChanged="OnCollectionViewSelectionChanged"
+                HeightRequest="105">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal"
+                                       ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout
+                            Spacing="7"
+                            Padding="12"
+                            WidthRequest="145"
+                            VerticalOptions="Center">
+
+                            <Label Text=""
+                                   FontSize="25"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="{Binding cataTitle}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Books -->
+        <VerticalStackLayout Grid.Row="2" Spacing="8">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Available Books"
+                       FontSize="18"
+                       FontAttributes="Bold"/>
+
+                <Label x:Name="lblSelectedCount"
+                       Grid.Column="1"
+                       Text="0 selected"
+                       FontSize="12"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <CollectionView
+                x:Name="myBooksView"
+                SelectionMode="Multiple"
+                SelectionChanged="Books_SelectionChanged">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        Spacing="8"
+                        VerticalOptions="Center">
+
+                        <Label Text=""
+                               FontSize="35"
+                               HorizontalOptions="Center"/>
+
+                        <Label Text="Choose a category to view books"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout
+                            Padding="12"
+                            Margin="0,4"
+                            Spacing="7">
+
+                            <Grid ColumnDefinitions="100,*"
+                                  ColumnSpacing="12">
+
+                                <Image
+                                    Source="{Binding ImageUrl}"
+                                    HeightRequest="125"
+                                    WidthRequest="90"
+                                    Aspect="AspectFit"
+                                    VerticalOptions="Center"/>
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="7"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="{Binding Title}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        LineBreakMode="WordWrap"/>
+
+                                    <Label
+                                        Text="{Binding info}"
+                                        FontSize="12"
+                                        MaxLines="3"
+                                        LineBreakMode="TailTruncation"/>
+
+                                    <Label
+                                        Text="{Binding Stock, StringFormat='Remaining: {0} books'}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"/>
+
+                                    <Label
+                                        Text="{Binding Price, StringFormat='{0} SR'}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"/>
+
+                                    <HorizontalStackLayout
+                                        Spacing="12"
+                                        VerticalOptions="Center">
+
+                                        <Button
+                                            Text="−"
+                                            WidthRequest="42"
+                                            HeightRequest="38"
+                                            Padding="0"
+                                            BackgroundColor="Green"
+                                            TextColor="White"
+                                            Clicked="DecreaseQuantity_Clicked"/>
+
+                                        <Label
+                                            Text="{Binding quant}"
+                                            FontSize="16"
+                                            FontAttributes="Bold"
+                                            VerticalOptions="Center"/>
+
+                                        <Button
+                                            Text="+"
+                                            WidthRequest="42"
+                                            HeightRequest="38"
+                                            Padding="0"
+                                            BackgroundColor="Green"
+                                            TextColor="White"
+                                            Clicked="IncreaseQuantity_Clicked"/>
+
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Bottom Actions -->
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10">
+
+            <Button
+                Text="Add Selected to Cart"
+                Clicked="AddSelectedToCart_Clicked"
+                BackgroundColor="Green"
+                TextColor="White"
+                FontAttributes="Bold"
+                HeightRequest="52"/>
+
+            <Button
+                Grid.Column="1"
+                Text="My Cart"
+                Clicked="OpenCart_Clicked"
+                BackgroundColor="Green"
+                TextColor="White"
+                FontAttributes="Bold"
+                HeightRequest="52"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>
